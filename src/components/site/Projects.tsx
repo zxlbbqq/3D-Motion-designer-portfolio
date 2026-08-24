@@ -1,87 +1,134 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useState } from "react";
-import blizkopreview from "@/assets/blizkopreview.png";
-import blizko from "@/assets/blizko.png";
-import Showreel2026preview from "@/assets/Showreel2026preview.png";
+import blizkopreview from "@/assets/blizkopreview.webp";
+import blizko from "@/assets/blizko.webp";
+import Showreel2026preview from "@/assets/Showreel2026preview.webp";
 import knotlor from "@/assets/knotlor.webp";
-import k1 from "@/assets/knotlor/1.jpg";
-import k2 from "@/assets/knotlor/2.png";
-import k3 from "@/assets/knotlor/3.png";
-import k4 from "@/assets/knotlor/4.png";
-import k5 from "@/assets/knotlor/5.png";
-import k6 from "@/assets/knotlor/6.png";
-import k7 from "@/assets/knotlor/7.png";
-import k8 from "@/assets/knotlor/8.jpg";
-import k9 from "@/assets/knotlor/9.jpg";
-import k10 from "@/assets/knotlor/10.png";
-import k11 from "@/assets/knotlor/11.png";
-import previewepica from "@/assets/previewepica.png";
-import aiavatars from "@/assets/aiavatars.png";
-import elista from "@/assets/elista.png";
-import ed0 from "@/assets/elista-documentation/ed0.jpg";
-import ed1 from "@/assets/elista-documentation/ed1.jpg";
-import ed2 from "@/assets/elista-documentation/ed2.jpg";
-import ed3 from "@/assets/elista-documentation/ed3.jpg";
-import ed4 from "@/assets/elista-documentation/ed4.jpg";
-import ed5 from "@/assets/elista-documentation/ed5.jpg";
-import ed6 from "@/assets/elista-documentation/ed6.jpg";
-import ed7 from "@/assets/elista-documentation/ed7.jpg";
-import ed8 from "@/assets/elista-documentation/ed8.jpg";
-import ed9 from "@/assets/elista-documentation/ed9.jpg";
-import ed10 from "@/assets/elista-documentation/ed10.jpg";
-import ed11 from "@/assets/elista-documentation/ed11.jpg";
-import ed12 from "@/assets/elista-documentation/ed12.jpg";
-import ed13 from "@/assets/elista-documentation/ed13.jpg";
-import ed14 from "@/assets/elista-documentation/ed14.jpg";
-import ed15 from "@/assets/elista-documentation/ed15.jpg";
-import ed16 from "@/assets/elista-documentation/ed16.jpg";
-import ed17 from "@/assets/elista-documentation/ed17.jpg";
-import ed18 from "@/assets/elista-documentation/ed18.jpg";
-import ed19 from "@/assets/elista-documentation/ed19.jpg";
-import ed20 from "@/assets/elista-documentation/ed20.jpg";
-import ed21 from "@/assets/elista-documentation/ed21.jpg";
-import eb0 from "@/assets/elista-brandbook/eb0.jpg";
-import eb1 from "@/assets/elista-brandbook/eb1.jpg";
-import eb2 from "@/assets/elista-brandbook/eb2.jpg";
-import eb3 from "@/assets/elista-brandbook/eb3.jpg";
-import eb4 from "@/assets/elista-brandbook/eb4.jpg";
-import eb5 from "@/assets/elista-brandbook/eb5.jpg";
-import eb6 from "@/assets/elista-brandbook/eb6.jpg";
-import eb7 from "@/assets/elista-brandbook/eb7.jpg";
-import eb8 from "@/assets/elista-brandbook/eb8.jpg";
-import eb9 from "@/assets/elista-brandbook/eb9.jpg";
-import eb10 from "@/assets/elista-brandbook/eb10.jpg";
-import eb11 from "@/assets/elista-brandbook/eb11.jpg";
-import eb12 from "@/assets/elista-brandbook/eb12.jpg";
-import eb13 from "@/assets/elista-brandbook/eb13.jpg";
-import eb14 from "@/assets/elista-brandbook/eb14.jpg";
-import eb15 from "@/assets/elista-brandbook/eb15.jpg";
-import eb16 from "@/assets/elista-brandbook/eb16.jpg";
-import eb17 from "@/assets/elista-brandbook/eb17.jpg";
-import eb18 from "@/assets/elista-brandbook/eb18.jpg";
-import eb19 from "@/assets/elista-brandbook/eb19.jpg";
-import eb20 from "@/assets/elista-brandbook/eb20.jpg";
-import eb21 from "@/assets/elista-brandbook/eb21.jpg";
-import eb22 from "@/assets/elista-brandbook/eb22.jpg";
-import eb23 from "@/assets/elista-brandbook/eb23.jpg";
-import eb24 from "@/assets/elista-brandbook/eb24.jpg";
-import eb25 from "@/assets/elista-brandbook/eb25.jpg";
-import eb26 from "@/assets/elista-brandbook/eb26.jpg";
-import eb27 from "@/assets/elista-brandbook/eb27.jpg";
-import eb28 from "@/assets/elista-brandbook/eb28.jpg";
-import eb29 from "@/assets/elista-brandbook/eb29.jpg";
-import eb30 from "@/assets/elista-brandbook/eb30.jpg";
-import eb31 from "@/assets/elista-brandbook/eb31.jpg";
-import eb32 from "@/assets/elista-brandbook/eb32.jpg";
-import eb33 from "@/assets/elista-brandbook/eb33.jpg";
-import eb34 from "@/assets/elista-brandbook/eb34.jpg";
+import k1 from "@/assets/knotlor/1.webp";
+import k2 from "@/assets/knotlor/2.webp";
+import k3 from "@/assets/knotlor/3.webp";
+import k4 from "@/assets/knotlor/4.webp";
+import k5 from "@/assets/knotlor/5.webp";
+import k6 from "@/assets/knotlor/6.webp";
+import k7 from "@/assets/knotlor/7.webp";
+import k8 from "@/assets/knotlor/8.webp";
+import k9 from "@/assets/knotlor/9.webp";
+import k10 from "@/assets/knotlor/10.webp";
+import k11 from "@/assets/knotlor/11.webp";
+import previewepica from "@/assets/previewepica.webp";
+import aiavatars from "@/assets/aiavatars.webp";
+import elista from "@/assets/elista.webp";
+import ed0 from "@/assets/elista-documentation/ed0.webp";
+import ed1 from "@/assets/elista-documentation/ed1.webp";
+import ed2 from "@/assets/elista-documentation/ed2.webp";
+import ed3 from "@/assets/elista-documentation/ed3.webp";
+import ed4 from "@/assets/elista-documentation/ed4.webp";
+import ed5 from "@/assets/elista-documentation/ed5.webp";
+import ed6 from "@/assets/elista-documentation/ed6.webp";
+import ed7 from "@/assets/elista-documentation/ed7.webp";
+import ed8 from "@/assets/elista-documentation/ed8.webp";
+import ed9 from "@/assets/elista-documentation/ed9.webp";
+import ed10 from "@/assets/elista-documentation/ed10.webp";
+import ed11 from "@/assets/elista-documentation/ed11.webp";
+import ed12 from "@/assets/elista-documentation/ed12.webp";
+import ed13 from "@/assets/elista-documentation/ed13.webp";
+import ed14 from "@/assets/elista-documentation/ed14.webp";
+import ed15 from "@/assets/elista-documentation/ed15.webp";
+import ed16 from "@/assets/elista-documentation/ed16.webp";
+import ed17 from "@/assets/elista-documentation/ed17.webp";
+import ed18 from "@/assets/elista-documentation/ed18.webp";
+import ed19 from "@/assets/elista-documentation/ed19.webp";
+import ed20 from "@/assets/elista-documentation/ed20.webp";
+import ed21 from "@/assets/elista-documentation/ed21.webp";
+import eb0 from "@/assets/elista-brandbook/eb0.webp";
+import eb1 from "@/assets/elista-brandbook/eb1.webp";
+import eb2 from "@/assets/elista-brandbook/eb2.webp";
+import eb3 from "@/assets/elista-brandbook/eb3.webp";
+import eb4 from "@/assets/elista-brandbook/eb4.webp";
+import eb5 from "@/assets/elista-brandbook/eb5.webp";
+import eb6 from "@/assets/elista-brandbook/eb6.webp";
+import eb7 from "@/assets/elista-brandbook/eb7.webp";
+import eb8 from "@/assets/elista-brandbook/eb8.webp";
+import eb9 from "@/assets/elista-brandbook/eb9.webp";
+import eb10 from "@/assets/elista-brandbook/eb10.webp";
+import eb11 from "@/assets/elista-brandbook/eb11.webp";
+import eb12 from "@/assets/elista-brandbook/eb12.webp";
+import eb13 from "@/assets/elista-brandbook/eb13.webp";
+import eb14 from "@/assets/elista-brandbook/eb14.webp";
+import eb15 from "@/assets/elista-brandbook/eb15.webp";
+import eb16 from "@/assets/elista-brandbook/eb16.webp";
+import eb17 from "@/assets/elista-brandbook/eb17.webp";
+import eb18 from "@/assets/elista-brandbook/eb18.webp";
+import eb19 from "@/assets/elista-brandbook/eb19.webp";
+import eb20 from "@/assets/elista-brandbook/eb20.webp";
+import eb21 from "@/assets/elista-brandbook/eb21.webp";
+import eb22 from "@/assets/elista-brandbook/eb22.webp";
+import eb23 from "@/assets/elista-brandbook/eb23.webp";
+import eb24 from "@/assets/elista-brandbook/eb24.webp";
+import eb25 from "@/assets/elista-brandbook/eb25.webp";
+import eb26 from "@/assets/elista-brandbook/eb26.webp";
+import eb27 from "@/assets/elista-brandbook/eb27.webp";
+import eb28 from "@/assets/elista-brandbook/eb28.webp";
+import eb29 from "@/assets/elista-brandbook/eb29.webp";
+import eb30 from "@/assets/elista-brandbook/eb30.webp";
+import eb31 from "@/assets/elista-brandbook/eb31.webp";
+import eb32 from "@/assets/elista-brandbook/eb32.webp";
+import eb33 from "@/assets/elista-brandbook/eb33.webp";
+import eb34 from "@/assets/elista-brandbook/eb34.webp";
+import ozon1 from "@/assets/ozon/ozon1.webp";
+import ozon2 from "@/assets/ozon/ozon2.webp";
+import ozon3 from "@/assets/ozon/ozon3.webp";
+import ozon4 from "@/assets/ozon/ozon4.webp";
+import ozon5 from "@/assets/ozon/ozon5.webp";
+import ozon6 from "@/assets/ozon/ozon6.webp";
+import ozon7 from "@/assets/ozon/ozon7.webp";
 import { useI18n } from "@/lib/i18n";
 import { ProjectModal, type ProjectDetail } from "./ProjectModal";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const projects: (ProjectDetail & { span: string })[] = [
+  {
+    img: ozon7,
+    gallery: [],
+    layout: [
+      {
+        kind: "videos",
+        caption: { ru: "Анимация", en: "Animation" },
+        align: "left",
+        reverse: true,
+        wide: "/videos/ozon_horizontal.mp4",
+        tall: "/videos/ozon_vertical.mp4",
+      },
+      {
+        kind: "grid",
+        caption: { ru: "Ресайзы", en: "Resizes" },
+        align: "right",
+        bannerImage: ozon3,
+        bannerText: {
+          ru: "Идея — «финансовый тренажёр»: карта превращается в игровую 3D-трассу, по которой движутся монетки, копилка и цель, показывая ребёнку простой путь от получения денег до их планирования. В работе — 3D-композиция KV, лёгкая анимация ключевого визуала и ресайзы под разные форматы размещения.",
+          en: "The idea is a \"financial trainer\": the card turns into a playful 3D track where coins, a piggy bank and a goal move along the route, showing a child a simple path from earning money to planning it. The work includes a 3D KV composition, a light key visual animation, and resizes for multiple placement formats.",
+        },
+        stackTop: ozon4,
+        stackBottom: ozon5,
+        tallImage: ozon2,
+        wideImage: ozon1,
+        footerBanner: ozon6,
+      },
+    ],
+    title: "Ozon Kids Card — KV",
+    client: "Ozon",
+    year: "2026",
+    tags: ["3D", "KV"],
+    span: "lg:col-span-12",
+    role: { ru: "3D Моушн-дизайнер", en: "3D Motion-designer" },
+    tools: ["Blender", "After Effects", "Photoshop"],
+    description: {
+      ru: "Ключевой визуал рекламной кампании для детской дебетовой карты Ozon — тестовое задание. Карта для детей 6–14 лет, привязанная к родительскому счёту: лимиты, история покупок, первый опыт управления бюджетом.",
+      en: "A key visual for an Ozon kids' debit card ad campaign — a test assignment. The card is for children aged 6–14, linked to a parent's account: spending limits, purchase history, a first hands-on experience with budgeting.",
+    },
+  },
   {
     img: Showreel2026preview,
     gallery: [
@@ -244,7 +291,7 @@ export function Projects() {
               transition={{ duration: 0.8, ease, delay: (i % 2) * 0.1 }}
               className={`group relative block overflow-hidden rounded-3xl bg-surface text-left ${p.span}`}
             >
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className={`overflow-hidden ${p.span.includes("col-span-12") ? "aspect-[21/9]" : "aspect-[4/3]"}`}>
                 <img
                   src={p.img}
                   alt={p.title}

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 import { useRef, useState } from "react";
-import p2 from "@/assets/Previewshowreel.png";
+import p2 from "@/assets/Previewshowreel.webp";
 import { useI18n } from "@/lib/i18n";
 
 const ease = [0.22, 1, 0.36, 1] as const;
