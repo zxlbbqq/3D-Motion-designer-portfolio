@@ -84,6 +84,18 @@ import ozon5 from "@/assets/ozon/ozon5.webp";
 import ozon6 from "@/assets/ozon/ozon6.webp";
 import ozon7 from "@/assets/ozon/ozon7.webp";
 import higgsfield from "@/assets/higgsfield.webp";
+import hf1 from "@/assets/higgsfield-story/hf1.webp";
+import hf2 from "@/assets/higgsfield-story/hf2.webp";
+import hf3 from "@/assets/higgsfield-story/hf3.webp";
+import hf4 from "@/assets/higgsfield-story/hf4.webp";
+import hf5 from "@/assets/higgsfield-story/hf5.webp";
+import hf6 from "@/assets/higgsfield-story/hf6.webp";
+import hf7 from "@/assets/higgsfield-story/hf7.webp";
+import hf8 from "@/assets/higgsfield-story/hf8.webp";
+import hf9 from "@/assets/higgsfield-story/hf9.webp";
+import hf10 from "@/assets/higgsfield-story/hf10.webp";
+import hf11 from "@/assets/higgsfield-story/hf11.webp";
+import hf12 from "@/assets/higgsfield-story/hf12.webp";
 import { useI18n } from "@/lib/i18n";
 import { ProjectModal, type ProjectDetail } from "./ProjectModal";
 
@@ -101,9 +113,49 @@ const projects: (ProjectDetail & { span: string })[] = [
     role: { ru: "Моушн-дизайнер", en: "Motion Designer" },
     tools: ["After Effects", "Figma"],
     description: {
-      ru: "Моушн-дизайн для проекта Supercomputer от Higgsfield AI. Подробное описание кейса скоро появится.",
-      en: "Motion design for the Supercomputer project by Higgsfield AI. A detailed case description is coming soon.",
+      ru: "30-секундный моушн-ролик о Supercomputer от Higgsfield AI. На примере одного запроса он показывает весь путь: что вводит пользователь, что происходит у агента под капотом и какой результат получается в финале.",
+      en: "A 30-second motion video about Supercomputer by Higgsfield AI. A single prompt shows the whole journey: what the user types, what happens under the agent's hood, and the result at the end.",
     },
+    story: [
+      {
+        title: { ru: "Начало", en: "The Opening" },
+        text: {
+          ru: [
+            "Первые кадры я решил открыть с помощью узнаваемых деталей **Higgsfield**, а именно логотипа и реального интерфейса продукта, так зритель сразу понимает, где он находится и что от него требуется. Плавные переходы в анимации задают темп всему ролику и следующим кадрам. Запрос и курсор становятся единственным действием пользователя во всём видеоролике, дальше работает агент.",
+          ],
+          en: [
+            "I chose to open with recognisable **Higgsfield** details, namely the logo and the real product interface, so the viewer immediately understands where they are and what is expected of them. Smooth transitions set the pace for the whole video and the shots that follow. The prompt and the cursor are the user's only action in the entire video; from there, the agent does the work.",
+          ],
+        },
+        images: [hf1, hf2, hf3, hf4],
+      },
+      {
+        title: { ru: "Под капотом", en: "Under the Hood" },
+        text: {
+          ru: [
+            "Это центральная часть, и она визуализирует то, что в продукте скрыто. Из запроса вылетают слова - Parse, Analyze, Synthesize, Build и сходятся к центру, так читается план агента, где задача разбивается на шаги из брифа. Линия фирменного цвета даёт ассоциацию с прогрессом работы и выполнением задач из плана агента. Затем, на фоне окон уже найденных сайтов, мы видим, как к каждой подзадаче подбирается модель. В конце блока идут три слоя памяти - Short-term, Long-term и Episodic, то есть агент помнит задачу, бренд и то, что работало раньше. Тип вместо интерфейса, размытие глубиной и ускоряющийся ритм передают ощущение параллельной работы и большого объёма данных.",
+          ],
+          en: [
+            "This is the central part, and it visualises what is hidden inside the product. The words Parse, Analyze, Synthesize and Build fly out of the prompt and converge in the centre. This reads as the agent's plan, where the task is broken down into the steps from the brief. A line in the brand colour evokes work in progress and the completion of tasks from that plan. Then, against windows of websites already found, we see a model being matched to each subtask. The section ends with three layers of memory: Short-term, Long-term and Episodic. In other words, the agent remembers the task, the brand and what worked before. Type instead of interface, depth blur and an accelerating rhythm convey a sense of parallel work and a large volume of data.",
+          ],
+        },
+        images: [hf5, hf6, hf7, hf8],
+      },
+      {
+        title: { ru: "Результат", en: "The Result" },
+        text: {
+          ru: [
+            "Статус working сменяется готовой страницей с кнопками Publish и Open website. Крупный план с кнопкой Open website завершает цепочку действий пользователя. Получается, всё что ему нужно сделать - это ввести запрос и спустя пару мгновений увидеть готовый результат. На экране в финале снова иконка продукта, как и логотип в начале, ролик начинается и заканчивается брендом, поэтому у него есть чёткий старт и точка, которая запоминается.",
+            "Ролик доносит принцип работы **SuperComputer** за 30 секунд с помощью одного сквозного запроса. В нём последовательно видны запрос в начале, мышление агента посередине, а именно что у него под капотом и результат в конце, а смысловая нить держится на одном примере, где русскоязычный запрос в начале превращается в готовую страницу в финале.",
+          ],
+          en: [
+            "The working status gives way to a finished page with Publish and Open website buttons. A close-up of the Open website button completes the user's chain of actions. All they need to do is type a prompt and, a few moments later, see the finished result. The final screen shows the product icon again, echoing the logo at the start. The video begins and ends with the brand, giving it a clear start and a memorable closing point.",
+            "The video explains how **SuperComputer** works in 30 seconds through a single end-to-end prompt. It shows, in order, the prompt at the beginning, the agent's thinking in the middle (what goes on under its hood) and the result at the end. The narrative thread rests on one example, where a Russian-language prompt at the start turns into a finished page in the finale.",
+          ],
+        },
+        images: [hf9, hf10, hf11, hf12],
+      },
+    ],
   },
   {
     img: ozon7,

@@ -127,6 +127,11 @@ export type ProjectDetail = {
         footerBanner: string;
       }
   )[];
+  story?: {
+    title: { ru: string; en: string };
+    text: { ru: string[]; en: string[] }; // **слово** выделяется салатовым
+    images: string[];
+  }[];
   title: string;
   client: string;
   year: string;
@@ -137,6 +142,22 @@ export type ProjectDetail = {
 };
 
 const ease = [0.22, 1, 0.36, 1] as const;
+
+function Highlighted({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("**").map((part, i) =>
+        i % 2 ? (
+          <span key={i} className="font-semibold text-neon">
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </>
+  );
+}
 
 function LayoutGallery({ items, isVisible, lang }: { 
   items: NonNullable<ProjectDetail["layout"]>; 
@@ -343,6 +364,33 @@ export function ProjectModal({
                   </div>
                 )}
               </div>
+
+              {/* Секции с аргументацией */}
+              {project.story && (
+                <div className="mt-16 flex flex-col gap-16">
+                  {project.story.map((section) => (
+                    <section key={section.title.en}>
+                      <h3 className="mb-4 text-sm uppercase tracking-widest text-muted-foreground">
+                        {section.title[lang]}
+                      </h3>
+                      <div className="flex max-w-3xl flex-col gap-5 text-base text-muted-foreground md:text-lg">
+                        {section.text[lang].map((paragraph, i) => (
+                          <p key={i}>
+                            <Highlighted text={paragraph} />
+                          </p>
+                        ))}
+                      </div>
+                      <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+                        {section.images.map((src, i) => (
+                          <div key={src} className="aspect-video overflow-hidden rounded-2xl border border-neon/40 bg-background">
+                            <img src={src} alt={`${section.title[lang]} ${i + 1}`} loading="lazy" className="h-full w-full object-cover" />
+                          </div>
+                        ))}
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              )}
 
               <div className="mt-14 flex justify-center">
                 <a            
