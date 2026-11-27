@@ -69,11 +69,11 @@ function ResizeGrid({
   lang: "ru" | "en";
 }) {
   return (
-    <div className="grid grid-cols-2 gap-4">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <div className="aspect-[12/5] overflow-hidden rounded-2xl bg-background">
         <img src={item.bannerImage} alt="" loading="lazy" className="h-full w-full object-cover" />
       </div>
-      <div className="flex aspect-[12/5] items-center justify-center overflow-hidden rounded-2xl border border-border bg-background p-6 text-center">
+      <div className="flex items-center justify-center rounded-2xl border border-border bg-background p-6 text-center">
         <p className="text-sm text-muted-foreground md:text-base">{item.bannerText[lang]}</p>
       </div>
 
@@ -85,15 +85,15 @@ function ResizeGrid({
           <img src={item.stackBottom} alt="" loading="lazy" className="h-full w-full object-cover" />
         </div>
       </div>
-      <div className="overflow-hidden rounded-2xl bg-background">
+      <div className="aspect-[9/16] overflow-hidden rounded-2xl bg-background lg:aspect-auto">
         <img src={item.tallImage} alt="" loading="lazy" className="h-full w-full object-cover" />
       </div>
 
-      <div className="col-span-2 aspect-video overflow-hidden rounded-2xl bg-background">
+      <div className="aspect-video lg:col-span-2 overflow-hidden rounded-2xl bg-background">
         <img src={item.wideImage} alt="" loading="lazy" className="h-full w-full object-cover" />
       </div>
 
-      <div className="col-span-2 aspect-[2000/424] overflow-hidden rounded-2xl bg-background">
+      <div className="aspect-[2000/424] lg:col-span-2 overflow-hidden rounded-2xl bg-background">
         <img src={item.footerBanner} alt="" loading="lazy" className="h-full w-full object-cover" />
       </div>
     </div>
@@ -165,10 +165,9 @@ function LayoutGallery({ items, isVisible, lang }: {
               {item.caption[lang]}
             </p>
             <div
-              className={`flex gap-4 ${reversed ? "flex-row-reverse" : "flex-row"}`}
-              style={{ height: "500px", width: "100%" }}
+              className={`flex w-full flex-col gap-4 lg:h-[500px] ${reversed ? "lg:flex-row-reverse" : "lg:flex-row"}`}
             >
-              <div className="overflow-hidden rounded-2xl bg-background" style={{ flex: 1 }}>
+              <div className="aspect-video overflow-hidden rounded-2xl bg-background lg:aspect-auto lg:flex-1">
                 <video
                   src={isVisible ? item.wide : undefined}
                   autoPlay
@@ -178,7 +177,7 @@ function LayoutGallery({ items, isVisible, lang }: {
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="overflow-hidden rounded-2xl bg-background flex-shrink-0" style={{ width: `calc(500px * 9 / 16)` }}>
+              <div className="aspect-[9/16] w-full flex-shrink-0 overflow-hidden rounded-2xl bg-background lg:aspect-auto lg:w-[281.25px]">
                 <video
                   src={isVisible ? item.tall : undefined}
                   autoPlay

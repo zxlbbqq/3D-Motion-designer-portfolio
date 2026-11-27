@@ -83,12 +83,28 @@ import ozon4 from "@/assets/ozon/ozon4.webp";
 import ozon5 from "@/assets/ozon/ozon5.webp";
 import ozon6 from "@/assets/ozon/ozon6.webp";
 import ozon7 from "@/assets/ozon/ozon7.webp";
+import higgsfield from "@/assets/higgsfield.webp";
 import { useI18n } from "@/lib/i18n";
 import { ProjectModal, type ProjectDetail } from "./ProjectModal";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
 const projects: (ProjectDetail & { span: string })[] = [
+  {
+    img: higgsfield,
+    gallery: [{ type: "video", src: "/videos/higgsfield.mp4" }],
+    title: "Higgsfield — Supercomputer",
+    client: "Higgsfield AI",
+    year: "2026",
+    tags: ["AI", "Motion"],
+    span: "lg:col-span-5",
+    role: { ru: "Моушн-дизайнер", en: "Motion Designer" },
+    tools: ["After Effects", "Figma"],
+    description: {
+      ru: "Моушн-дизайн для проекта Supercomputer от Higgsfield AI. Подробное описание кейса скоро появится.",
+      en: "Motion design for the Supercomputer project by Higgsfield AI. A detailed case description is coming soon.",
+    },
+  },
   {
     img: ozon7,
     gallery: [],
@@ -121,7 +137,7 @@ const projects: (ProjectDetail & { span: string })[] = [
     client: "Ozon",
     year: "2026",
     tags: ["3D", "KV"],
-    span: "lg:col-span-12",
+    span: "lg:col-span-7",
     role: { ru: "3D Моушн-дизайнер", en: "3D Motion-designer" },
     tools: ["Blender", "After Effects", "Photoshop"],
     description: {
@@ -291,7 +307,7 @@ export function Projects() {
               transition={{ duration: 0.8, ease, delay: (i % 2) * 0.1 }}
               className={`group relative block overflow-hidden rounded-3xl bg-surface text-left ${p.span}`}
             >
-              <div className={`overflow-hidden ${p.span.includes("col-span-12") ? "aspect-[21/9]" : "aspect-[4/3]"}`}>
+              <div className="aspect-[4/3] overflow-hidden">
                 <img
                   src={p.img}
                   alt={p.title}
@@ -321,7 +337,7 @@ export function Projects() {
                   </p>
                 </div>
 
-                <div className="flex size-12 items-center justify-center rounded-full bg-neon text-background transition-all duration-500 group-hover:rotate-45 group-hover:scale-110">
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-neon text-background transition-all duration-500 group-hover:rotate-45 group-hover:scale-110">
                   <ArrowUpRight className="size-5" />
                 </div>
               </div>
